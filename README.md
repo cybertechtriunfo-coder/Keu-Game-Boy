@@ -1,17 +1,24 @@
 # Keu Game Boy
 
-Site independente de jogos retrô, desenvolvido para navegador.
+Site independente de jogos retrô para navegador.
 
-## Estado atual
-- Interface responsiva com filtros para GB, GBC, GBA, NES e SNES.
-- Player experimental com carregamento local de arquivos de jogos compatíveis.
-- Tela cheia.
-- Publicação pelo GitHub Pages via GitHub Actions.
+## Biblioteca
+- GB: Libbet and the Magic Floor, Graeber, Adjustris, Tobu Tobu Girl e 2048.
+- GBC: Tobu Tobu Girl Deluxe, µCity e Snake.
+- GBA: Attack on Voxelburg e Radicorn.
+- NES: catálogo de homebrew com títulos como Alter Ego, Blade Buster e Babel Blox.
+- SNES: coleção homebrew com Astrohawk, Furry RPG, Uwol e Rockfall.
 
-## Uso
-Abra o site, selecione o console correspondente, escolha um arquivo de jogo que você tenha direito de usar e toque em **Iniciar jogo**. O motor de emulação é carregado pela internet.
+Os jogos são apresentados com links para páginas dos autores ou coleções de origem. A página de destino controla o download, a execução e os próprios termos de cada jogo. A coleção SNES é apenas referenciada: o repositório informa que a redistribuição dos arquivos é autorizada somente dentro do próprio projeto. Não hospedamos ROMs comerciais.
 
-## Aviso
-Este projeto não distribui ROMs comerciais. Use somente arquivos próprios, homebrew ou jogos cuja licença autorize o uso e a redistribuição. O player ainda precisa de testes em diferentes navegadores e dispositivos.
+## Player
+- Filtros por GB, GBC, GBA, NES e SNES.
+- Player experimental via EmulatorJS para arquivos locais autorizados.
+- Tela cheia no player.
+- Busca que filtra consoles e jogos.
+- GitHub Pages por GitHub Actions.
+
+## Observações
+O catálogo atual usa links externos; os jogos não estão todos embutidos no emulador. A execução de páginas externas e o modo de tela cheia dependem do site de destino. O player local ainda precisa de testes em navegadores e dispositivos diferentes.
 
 O projeto original RetroVault permanece inalterado.
