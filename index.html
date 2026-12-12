@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a13"><meta name="description" content="Keu Game Boy — biblioteca de jogos retrô autorizados.">
+<title>Keu Game Boy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--panel:#151e18;--line:#2a3a2e;--green:#9bd66b;--muted:#a7b4a9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203326 0,#0b100d 58%);color:#f2f6f0;font:16px system-ui,sans-serif}
+header{max-width:1100px;margin:auto;padding:26px 20px 12px;display:flex;align-items:center;gap:14px}.logo{width:52px;height:52px;border:2px solid var(--green);border-radius:14px;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px;box-shadow:0 0 24px #9bd66b22}
+h1{font-size:clamp(23px,5vw,34px);margin:0}header p{margin:3px 0;color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:16px 20px 60px}.hero{background:linear-gradient(135deg,#1d3022,#121a15);border:1px solid var(--line);border-radius:22px;padding:26px;margin:12px 0 22px}.hero h2{font-size:clamp(24px,5vw,38px);margin:0 0 8px}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.search{flex:1;min-width:210px;background:#0c130e;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font:inherit}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid var(--line);background:var(--panel);color:#eaf2e9;padding:10px 14px;border-radius:999px;font-weight:650}.filters button.active{background:var(--green);color:#10200f;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(160deg,#1a261e,#111813);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:165px}.chip{font-size:11px;letter-spacing:.08em;color:var(--green);font-weight:800}.card h3{margin:9px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.card a{display:inline-block;margin-top:15px;color:var(--green);font-weight:700;text-decoration:none}.note{margin-top:24px;padding:16px;border:1px dashed #526c56;border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6}footer{text-align:center;color:#7f8d82;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">KEU</div><div><h1>Keu Game Boy</h1><p>Seu espaço de jogos retrô</p></div></header>
+<main>
+<section class="hero"><h2>Escolha seu console.</h2><p>Uma biblioteca retrô feita para jogar no celular ou computador. Estamos preparando o catálogo com jogos homebrew, gratuitos e distribuídos com autorização dos criadores.</p></section>
+<div class="tools"><input id="search" class="search" type="search" placeholder="Buscar jogo ou console..." aria-label="Buscar jogo ou console"></div>
+<nav class="filters" aria-label="Filtrar por console"><button class="active" data-filter="TODOS">Todos</button><button data-filter="GB">Game Boy</button><button data-filter="GBC">Game Boy Color</button><button data-filter="GBA">Game Boy Advance</button><button data-filter="NES">NES</button><button data-filter="SNES">SNES</button></nav>
+<section id="catalog" class="grid" aria-live="polite" style="margin-top:16px">
+<article class="card" data-system="GB"><span class="chip">GAME BOY</span><h3>Biblioteca GB</h3><p>Jogos independentes e homebrew para Game Boy.</p><a href="https://pdroms.de/" target="_blank" rel="noopener">Explorar jogos autorizados ↗</a></article>
+<article class="card" data-system="GBC"><span class="chip">GAME BOY COLOR</span><h3>Biblioteca GBC</h3><p>Produções independentes para Game Boy Color.</p><a href="https://pdroms.de/" target="_blank" rel="noopener">Explorar jogos autorizados ↗</a></article>
+<article class="card" data-system="GBA"><span class="chip">GAME BOY ADVANCE</span><h3>Biblioteca GBA</h3><p>Jogos homebrew e projetos gratuitos para GBA.</p><a href="https://itch.io/games/downloadable/tag-homebrew" target="_blank" rel="noopener">Explorar jogos autorizados ↗</a></article>
+<article class="card" data-system="NES"><span class="chip">NINTENDO / NES</span><h3>Biblioteca NES</h3><p>Clássicos independentes e criações homebrew.</p><a href="https://pdroms.de/" target="_blank" rel="noopener">Explorar jogos autorizados ↗</a></article>
+<article class="card" data-system="SNES"><span class="chip">SUPER NINTENDO</span><h3>Biblioteca SNES</h3><p>Projetos independentes para Super Nintendo.</p><a href="https://pdroms.de/" target="_blank" rel="noopener">Explorar jogos autorizados ↗</a></article>
+</section>
+<div class="note"><strong>Etapa inicial:</strong> esta primeira página organiza os consoles e aponta para catálogos de jogos independentes. A emulação dentro da página, capas individuais, saves e biblioteca integrada ainda serão implementados e testados. Jogos comerciais protegidos não serão redistribuídos sem autorização.</div>
+</main><footer>Keu Game Boy · Projeto independente · 2026</footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.card')], search=document.querySelector('#search');let filter='TODOS';
+function update(){const q=search.value.toLocaleLowerCase('pt-BR');cards.forEach(c=>{c.hidden=!(filter==='TODOS'||c.dataset.system===filter)||!c.innerText.toLocaleLowerCase('pt-BR').includes(q)})}
+buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));update()}));search.addEventListener('input',update);
+</script>
+</body></html>
