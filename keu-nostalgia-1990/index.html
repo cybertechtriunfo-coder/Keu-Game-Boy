@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19131f"><title>KeU Nostalgia 1990</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17131d;color:#fff;font-family:Verdana,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+header{padding:18px 20px;text-align:center;background:linear-gradient(90deg,#24172d,#49304b,#24172d);border-bottom:3px solid #d5a45d}
+h1{margin:0;color:#ffd88b;font-size:clamp(22px,5vw,38px);letter-spacing:2px;text-shadow:3px 3px #6b304d}header p{margin:7px 0 0;color:#e8c9a7;font-size:12px;letter-spacing:2px}
+main{max-width:1100px;margin:auto;padding:18px}
+.room{height:min(68vh,590px);min-height:420px;position:relative;overflow:hidden;border:5px solid #78543f;border-radius:8px;background:linear-gradient(#49384b 0 62%,#9a6b4c 62% 65%,#553b32 65%);box-shadow:0 18px 50px #0009;perspective:900px}
+.wall{position:absolute;inset:0 0 35%;background:repeating-linear-gradient(90deg,transparent 0 145px,#ffffff0b 146px 149px),linear-gradient(135deg,#55425b,#302b40)}
+.floor{position:absolute;bottom:0;left:0;right:0;height:36%;background:repeating-linear-gradient(0deg,#674633 0 5px,#79543a 6px 55px);transform:perspective(400px) rotateX(5deg);transform-origin:bottom}
+.window{position:absolute;top:9%;left:8%;width:24%;height:32%;border:10px solid #6b4938;background:linear-gradient(#f8c98b,#c97f70 60%,#534568);box-shadow:inset 0 0 0 5px #e4c39b}
+.window:before,.window:after{content:"";position:absolute;background:#6b4938}.window:before{width:7px;height:100%;left:50%}.window:after{height:7px;width:100%;top:50%}
+.poster{position:absolute;top:8%;right:9%;width:18%;height:27%;background:#e9bd65;color:#4b2946;border:7px solid #6b4938;display:grid;place-items:center;text-align:center;font-weight:bold;transform:rotate(2deg);padding:8px}
+.shelf{position:absolute;right:5%;top:40%;width:25%;height:9px;background:#9b6844;box-shadow:0 8px 0 #4c3029}.shelf:before{content:"";position:absolute;bottom:8px;left:12%;width:18%;height:44px;background:#e1a84c;box-shadow:55px 5px 0 #557d80,110px -2px 0 #b75b52}
+.desk{position:absolute;left:8%;bottom:17%;width:42%;height:15%;background:#8d5838;border:7px solid #593a30;box-shadow:0 14px 0 #3a2927}
+.tv{position:absolute;left:24%;bottom:31%;width:35%;height:36%;background:#211e26;border:12px solid #4c4541;border-radius:18px 18px 12px 12px;box-shadow:inset 0 0 0 5px #777;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:rotateY(-5deg);transition:.25s}
+.screen{width:78%;height:76%;border:8px solid #111;background:#070b10;border-radius:45% / 12%;display:grid;place-items:center;text-align:center;color:#6ef7b1;font-family:monospace;font-size:clamp(10px,2vw,18px);text-shadow:0 0 8px #44ffad;box-shadow:0 0 16px #55ff9b33}
+.tv.on .screen{background:radial-gradient(#193c35,#07110e);animation:flicker 2s infinite}
+@keyframes flicker{50%{filter:brightness(1.25)}}
+.tv:after{content:"";position:absolute;right:5%;bottom:-16px;width:22%;height:12px;background:#777;border-radius:3px}
+.console{position:absolute;left:34%;bottom:26%;width:16%;height:20px;background:#aaa;border:4px solid #555;border-radius:5px;z-index:2}
+.rug{position:absolute;bottom:2%;left:22%;width:55%;height:16%;border-radius:50%;background:repeating-linear-gradient(90deg,#a64f48 0 14px,#d69b5d 15px 27px);opacity:.9;transform:rotateX(45deg)}
+.plant{position:absolute;right:9%;bottom:14%;font-size:clamp(45px,8vw,90px);filter:drop-shadow(5px 7px 2px #241a17)}
+.chair{position:absolute;left:5%;bottom:11%;font-size:clamp(40px,7vw,75px)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button{border:2px solid #e5b66c;border-radius:6px;padding:12px 17px;background:#38243f;color:#ffe0a6;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}button:hover{background:#563451}
+.note{text-align:center;color:#cbb8c9;font-size:12px;line-height:1.6}
+.overlay{position:fixed;inset:0;background:#09070ddd;display:none;place-items:center;padding:20px;z-index:5}.overlay.show{display:grid}.dialog{max-width:420px;width:100%;background:#2b2031;border:2px solid #d5a45d;border-radius:10px;padding:24px;text-align:center}.dialog h2{color:#ffd88b}
+@media(max-width:600px){.room{min-height:430px}.window{left:4%;width:27%}.poster{right:4%;width:21%;font-size:11px}.tv{left:19%;width:48%;height:33%;bottom:32%}.desk{width:55%;left:4%}.plant{right:2%}.chair{left:1%}}
+</style></head>
+<body>
+<header><h1>KeU NOSTALGIA 1990</h1><p>UMA VIAGEM DE VOLTA À SUA INFÂNCIA</p></header>
+<main><section class="room" aria-label="Quarto retrô interativo">
+<div class="wall"></div><div class="floor"></div><div class="window"></div><div class="poster">ANOS 90<br><span style="font-size:25px">★</span><br>SESSÃO RETRÔ</div><div class="shelf"></div><div class="rug"></div><div class="desk"></div><div class="tv" id="tv" role="button" tabindex="0" aria-label="Ligar ou desligar televisão"><div class="screen" id="screen">TV DESLIGADA<br>CLIQUE PARA LIGAR</div></div><div class="console"></div><div class="plant">🪴</div><div class="chair">🪑</div>
+</section>
+<div class="controls"><button onclick="toggleTV()">⏻ Ligar TV</button><button onclick="showPanel('videogame')">🎮 Videogame</button><button onclick="showPanel('rádio')">📻 Rádio</button><button onclick="showPanel('explorar')">🔎 Explorar quarto</button></div>
+<p class="note">KeU Nostalgia 1990 · Protótipo interativo<br>Toque na televisão para ligar e desligar. Os outros ambientes são demonstrações iniciais.</p></main>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closePanel()"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><button onclick="closePanel()">Voltar ao quarto</button></div></div>
+<script>
+const tv=document.getElementById('tv'),screen=document.getElementById('screen');
+function toggleTV(){tv.classList.toggle('on');screen.innerHTML=tv.classList.contains('on')?'KEU NOSTALGIA<br>CANAL RETRÔ 90':'TV DESLIGADA<br>CLIQUE PARA LIGAR'}
+tv.addEventListener('click',toggleTV);tv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTV()}});
+function showPanel(name){document.getElementById('dialogTitle').textContent=name==='videogame'?'🎮 Videogame':name==='rádio'?'📻 Rádio KeuMusic':'🔎 Explore o quarto';document.getElementById('dialogText').textContent=name==='videogame'?'A área de jogos será integrada nesta etapa do projeto.':name==='rádio'?'A conexão com a Rádio KeuMusic será adicionada na próxima etapa.':'Explore a televisão, o videogame, a estante e os objetos que lembram os anos 90.';document.getElementById('overlay').classList.add('show')}
+function closePanel(){document.getElementById('overlay').classList.remove('show')}
+</script></body></html>
