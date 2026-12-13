@@ -37,7 +37,7 @@ button:active{transform:scale(.97)}button:hover{background:#563451}
 <main><section class="room" aria-label="Quarto retrô interativo">
 <div class="wall"></div><div class="floor"></div><div class="window"></div><div class="poster">ANOS 90<br><span style="font-size:25px">★</span><br>SESSÃO RETRÔ</div><div class="shelf"></div><div class="rug"></div><div class="desk"></div><div class="tv" id="tv" role="button" tabindex="0" aria-label="Ligar ou desligar televisão"><div class="screen" id="screen">TV DESLIGADA<br>CLIQUE PARA LIGAR</div></div><div class="console"></div><div class="plant">🪴</div><div class="chair">🪑</div>
 </section>
-<div class="controls"><button onclick="toggleTV()">⏻ Ligar TV</button><button onclick="showPanel('videogame')">🎮 Videogame</button><button onclick="showPanel('rádio')">📻 Rádio</button><button onclick="showPanel('explorar')">🔎 Explorar quarto</button></div>
+<div class="controls"><button onclick="toggleTV()">⏻ Ligar TV</button><button onclick="showPanel('videogame')">🎮 Videogame</button><button onclick="showPanel('rádio')">📻 Rádio</button><button onclick="openKeuTV90()">📺 KeuTV90</button><button onclick="showPanel('explorar')">🔎 Explorar quarto</button></div>
 <p class="note">KeU Nostalgia 1990 · Protótipo interativo<br>Toque na televisão para ligar e desligar. Os outros ambientes são demonstrações iniciais.</p></main>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closePanel()"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><button onclick="closePanel()">Voltar ao quarto</button></div></div>
 <script>
@@ -46,4 +46,5 @@ function toggleTV(){tv.classList.toggle('on');screen.innerHTML=tv.classList.cont
 tv.addEventListener('click',toggleTV);tv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTV()}});
 function showPanel(name){document.getElementById('dialogTitle').textContent=name==='videogame'?'🎮 Videogame':name==='rádio'?'📻 Rádio KeuMusic':'🔎 Explore o quarto';document.getElementById('dialogText').textContent=name==='videogame'?'A área de jogos será integrada nesta etapa do projeto.':name==='rádio'?'A conexão com a Rádio KeuMusic será adicionada na próxima etapa.':'Explore a televisão, o videogame, a estante e os objetos que lembram os anos 90.';document.getElementById('overlay').classList.add('show')}
 function closePanel(){document.getElementById('overlay').classList.remove('show')}
+function openKeuTV90(){window.open('https://keutv90.pages.dev/','_blank','noopener,noreferrer')}
 </script></body></html>
